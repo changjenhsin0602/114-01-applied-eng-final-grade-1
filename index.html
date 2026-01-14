@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>(114) B1L5-L6 句型練習｜線上測驗（30題）</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --text:#e9eefc;
+      --muted:#b9c4e6;
+      --line:#2a3562;
+      --ok:#2ecc71;
+      --bad:#ff5c7a;
+      --warn:#f6c343;
+      --accent:#7aa2ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+      background: radial-gradient(1000px 600px at 20% 10%, rgba(122,162,255,.25), transparent 60%),
+                  radial-gradient(900px 500px at 90% 30%, rgba(246,195,67,.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,.75);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .wrap{max-width:980px; margin:0 auto; padding:16px;}
+    h1{font-size:20px; margin:0 0 4px;}
+    .sub{color:var(--muted); font-size:13px;}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px;}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px; border:1px solid rgba(255,255,255,.10);
+      border-radius:999px; color:var(--muted); font-size:12px;
+      background: rgba(255,255,255,.03);
+    }
+    .pill b{color:var(--text)}
+    .grid{display:grid; grid-template-columns: 1fr; gap:12px; margin:16px 0 80px;}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px; padding:14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .section-title{
+      font-size:15px; margin:0 0 10px; color:var(--text);
+      display:flex; align-items:center; gap:10px;
+    }
+    .section-title span{
+      font-size:12px; color:var(--muted);
+      border:1px solid rgba(255,255,255,.10);
+      padding:2px 8px; border-radius:999px;
+      background: rgba(255,255,255,.03);
+    }
+    .q{
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:12px; margin-top:12px;
+    }
+    .q:first-of-type{border-top:none; padding-top:0; margin-top:0;}
+    .qhead{
+      display:flex; gap:10px; align-items:flex-start; justify-content:space-between;
+      margin-bottom:8px;
+    }
+    .qid{
+      font-weight:700; color:var(--accent);
+      min-width:60px;
+    }
+    .qtext{flex:1; color:var(--text); line-height:1.5}
+    .hint{color:var(--muted); font-size:12px; margin-top:6px;}
+    .options{display:grid; gap:8px; margin-top:8px;}
+    label.opt{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 10px; border-radius:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+    }
+    label.opt:hover{border-color: rgba(122,162,255,.55)}
+    input[type="radio"]{margin-top:2px; accent-color: var(--accent);}
+    .fill{
+      display:flex; flex-wrap:wrap; gap:6px; align-items:baseline; margin-top:8px; line-height:2;
+    }
+    .blank{
+      display:inline-block;
+      min-width: 100px;
+      padding: 6px 8px 3px;
+      color: var(--text);
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px;
+      outline: none;
+    }
+    .blank.small{min-width:70px}
+    .blank.long{min-width: 260px}
+    .blank.uline{
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid rgba(233,238,252,.55);
+      border-radius: 0;
+      padding: 6px 2px 2px;
+      min-width: 100px;
+    }
+    textarea{
+      width:100%;
+      min-height:74px;
+      resize:vertical;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      outline:none;
+      line-height:1.5;
+    }
+    textarea:focus, .blank:focus{border-color: rgba(122,162,255,.65)}
+    .controls{
+      position: fixed; left:0; right:0; bottom:0;
+      background: rgba(11,16,32,.82);
+      backdrop-filter: blur(10px);
+      border-top:1px solid rgba(255,255,255,.10);
+      padding: 12px 16px;
+    }
+    .controls .wrap{display:flex; gap:10px; align-items:center; justify-content:space-between;}
+    button{
+      appearance:none; border:none; cursor:pointer;
+      padding:10px 12px; border-radius:12px;
+      background: linear-gradient(180deg, rgba(122,162,255,.95), rgba(122,162,255,.75));
+      color:#0b1020; font-weight:800;
+      box-shadow: 0 8px 18px rgba(122,162,255,.25);
+    }
+    button.secondary{
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      font-weight:700;
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:none;
+    }
+    button:disabled{opacity:.5; cursor:not-allowed}
+    .meta{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      color:var(--muted); font-size:12px;
+    }
+    .meta input{
+      background: rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.12);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      outline:none;
+    }
+    .result{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px dashed rgba(255,255,255,.20);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      display:none;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px;
+      font-size:12px; font-weight:800;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      margin-left:8px;
+    }
+    .badge.ok{color: var(--ok); border-color: rgba(46,204,113,.35);}
+    .badge.bad{color: var(--bad); border-color: rgba(255,92,122,.35);}
+    .answer{
+      margin-top:8px;
+      display:none;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.20);
+      color: var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+    .show-answers .answer{display:block;}
+    .correct-outline{border-color: rgba(46,204,113,.50)!important;}
+    .wrong-outline{border-color: rgba(255,92,122,.55)!important;}
+    .note{color:var(--muted); font-size:12px; margin-top:8px; line-height:1.6}
+    .progress{
+      height:10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      overflow:hidden;
+      width:260px;
+    }
+    .bar{height:100%; width:0%; background: linear-gradient(90deg, rgba(246,195,67,.9), rgba(122,162,255,.95));}
+    @media (max-width:720px){
+      .progress{width:160px}
+      .qid{min-width:50px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>(114) B1L5–L6 句型練習｜線上測驗（共30題）</h1>
+    <div class="sub">文法選擇 16 題 + 填充 4 題 + 句型練習 10 題｜填充與句型題保留給學生自行輸入作答</div>
+    <div class="row">
+      <div class="pill">作答進度：<b id="doneCount">0</b>/<b id="totalCount">30</b></div>
+      <div class="progress" aria-label="progress"><div class="bar" id="bar"></div></div>
+      <div class="pill">已用時間：<b id="timer">00:00</b></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <div class="section-title">考生資料 <span>不計分</span></div>
+    <div class="row meta">
+      <span>班級</span><input id="className" placeholder="例如：食一甲" />
+      <span>姓名</span><input id="studentName" placeholder="請輸入姓名" />
+      <span>座號</span><input id="seatNo" placeholder="請輸入座號" />
+    </div>
+    <div class="note">
+      ① 先把 30 題全部寫完再按「提交並計分」。<br/>
+      ② 填充/句型題會用「標準答案比對」自動批改（會忽略大小寫與多餘空格；部分題目已加入多個可接受答案）。<br/>
+      ③ 需要老師看學生作答時，可用「下載作答CSV」把結果存下來。
+    </div>
+  </div>
+
+  <div class="grid" id="quiz"></div>
+
+  <div class="card result" id="resultBox"></div>
+</main>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="meta">
+      <button id="submitBtn">提交並計分</button>
+      <button class="secondary" id="toggleAnswersBtn" disabled>顯示/隱藏正確答案</button>
+      <button class="secondary" id="downloadBtn" disabled>下載作答CSV</button>
+    </div>
+    <div class="pill">目前狀態：<b id="status">作答中</b></div>
+  </div>
+</div>
+
+<script>
+/** ---------------------------
+ *  Quiz data (30 questions)
+ *  ---------------------------
+ *  Notes:
+ *  - MCQ: correct is option key like "B"
+ *  - Fill / Sentence: acceptable answers array
+ */
+const quizData = [
+  // 一、文法選擇 (1-16)
+  {type:"mc", id:1,  text:"Being a painter ______ once his goal, but now he wants to be a scientist.", options:{A:"has", B:"was", C:"to be", D:"were"}, correct:"B"},
+  {type:"mc", id:2,  text:"Matthew has difficulty ______ his meaning across to the woman because she only speaks French.", options:{A:"got", B:"to get", C:"getting", D:"to getting"}, correct:"C"},
+  {type:"mc", id:3,  text:"______ Lauren didn’t feel well this morning, she still went to work.", options:{A:"Because", B:"When", C:"Before", D:"Although"}, correct:"D"},
+  {type:"mc", id:4,  text:"Mark had trouble ______ the math problem, so he asked his brother for help.", options:{A:"solving", B:"solve", C:"to solving", D:"to solve"}, correct:"A"},
+  {type:"mc", id:5,  text:"Follow the doctor’s instructions when you take the medicine; ______, it may not work very well.", options:{A:"in advance", B:"therefore", C:"at first", D:"otherwise"}, correct:"D"},
+  {type:"mc", id:6,  text:"My nephew ______ to love toy trains, but now he likes robots better.", options:{A:"uses", B:"was used", C:"used", D:"was using"}, correct:"C"},
+  {type:"mc", id:7,  text:"To learn new skills ______ a lot of effort, but it’s often worth it.", options:{A:"take", B:"takes", C:"taking", D:"that take"}, correct:"B"},
+  {type:"mc", id:8,  text:"My mother used ______ to work; now she takes the MRT.", options:{A:"to drive", B:"to driving", C:"drive", D:"driving"}, correct:"A"},
+  {type:"mc", id:9,  text:"Some birds can travel ______ without getting lost.", options:{A:"a thousand of miles", B:"thousand miles", C:"thousands of mile", D:"thousands of miles"}, correct:"D"},
+  {type:"mc", id:10, text:"Not only Shelly’s parents but also her husband ______ looking forward to the birth of their first child.", options:{A:"is", B:"are", C:"who is", D:"who are"}, correct:"A"},
+  {type:"mc", id:11, text:"The boy’s rude behavior made Jessica ______.", options:{A:"anger", B:"in anger", C:"angrily", D:"angry"}, correct:"D"},
+  {type:"mc", id:12, text:"This ______ model comes from South America.", options:{A:"nineteen-years-old", B:"nineteen-year-old", C:"nineteen years old", D:"nineteen year old"}, correct:"B"},
+  {type:"mc", id:13, text:"______, we didn’t know what to say to each other, but a few minutes later, we couldn’t stop chatting.", options:{A:"Sometimes", B:"In the end", C:"At first", D:"First of all"}, correct:"C"},
+  {type:"mc", id:14, text:"Our first guest, Dr. Lee, ______ a famous writer.", options:{A:"are", B:"that is", C:"is", D:"×"}, correct:"C"},
+  {type:"mc", id:15, text:"This morning, I not only ______ but also ______ the important meeting.", options:{A:"oversleep; missing", B:"overslept; missed", C:"oversleep; to miss", D:"overslept; missing"}, correct:"B"},
+  {type:"mc", id:16, text:"A true friend makes you ______.", options:{A:"better a person", B:"a better person", C:"to be better", D:"to a better person"}, correct:"B"},
+
+  // 二、填充 (17-20) — 保留給學生填入
+  {type:"fill", id:17, promptCN:"母親節時，Laura不但為媽媽做了晚餐，還買了一個大蛋糕。", parts:[
+    "On Mother’s Day, Laura not only made dinner ", {blank:true, size:"small"}, " ", {blank:true, size:"small"}, " also ", {blank:true, size:"small"}, " a big cake for her mom."
+  ], answers:[["but","bought"]], // we will grade by blanks list below
+   blanks: ["but","bought"]},
+
+  {type:"fill", id:18, promptCN:"Amy以前一天喝一杯珍珠奶茶，不過她現在不再這樣了。", parts:[
+    "Amy ", {blank:true, size:"small"}, " ", {blank:true, size:"small"}, " ", {blank:true, size:"small"}, " a cup of bubble tea every day, but she no longer does that."
+  ], blanks:["used","to","drink"]},
+
+  {type:"fill", id:19, promptCN:"即使在手術後，Alice仍有聽不清楚的困難。", parts:[
+    "Even after the surgery, Alice still had ", {blank:true, size:"small"}, " ", {blank:true, size:"small"}, " clearly."
+  ], blanks:["problems","hearing"]},
+
+  {type:"fill", id:20, promptCN:"這間公司花了數百萬元在新辦公室上。", parts:[
+    "The company spent ", {blank:true, size:"small"}, " ", {blank:true, size:"small"}, " ", {blank:true, size:"small"}, " on the new office."
+  ], blanks:["millions","of","dollars"]},
+
+  // 三、句型練習 (21-30) — 輸入完整句子
+  {type:"text", id:21, prompt:"Two hours / arrived / we / home / later,（重組）",
+    acceptable:[
+      "Two hours later, we arrived home.",
+      "Two hours later we arrived home."
+    ],
+    answerShown:"Two hours later, we arrived home."},
+
+  {type:"text", id:22, prompt:"The rainstorm / the drive / and difficult / made / long（重組）",
+    acceptable:[
+      "The rainstorm made the drive long and difficult.",
+      "The rainstorm made the drive long and difficult"
+    ],
+    answerShown:"The rainstorm made the drive long and difficult."},
+
+  {type:"text", id:23, prompt:"Jack is a cat. / Jack is seven years old.（提示：請以複合形容詞：數字-時間單位-old改寫並合併句子。）",
+    acceptable:[
+      "Jack is a seven-year-old cat.",
+      "Jack is a seven year old cat.",
+      "Jack is a seven-year old cat."
+    ],
+    answerShown:"Jack is a seven-year-old cat."},
+
+  {type:"text", id:24, prompt:"I do yoga because I want to stay in shape. / I do yoga because it helps me stay focused.（提示：請以 not only… but also… 合併句子。）",
+    acceptable:[
+      "I do yoga not only because I want to stay in shape but also because it helps me stay focused.",
+      "I do yoga not only because I want to stay in shape, but also because it helps me stay focused."
+    ],
+    answerShown:"I do yoga not only because I want to stay in shape but also because it helps me stay focused."},
+
+  {type:"text", id:25, prompt:"85 Sky Tower is the second tallest building in Taiwan. / It is in Kaohsiung.（提示：請以同位結構合併句子。）",
+    acceptable:[
+      "85 Sky Tower, the second tallest building in Taiwan, is in Kaohsiung.",
+      "85 Sky Tower the second tallest building in Taiwan is in Kaohsiung."
+    ],
+    answerShown:"85 Sky Tower, the second tallest building in Taiwan, is in Kaohsiung."},
+
+  {type:"text", id:26, prompt:"Using / allowed / is not / in some countries / plastic bags（重組）",
+    acceptable:[
+      "Using plastic bags is not allowed in some countries.",
+      "Using plastic bags is not allowed in some countries"
+    ],
+    answerShown:"Using plastic bags is not allowed in some countries."},
+
+  {type:"text", id:27, prompt:"Fiona had / making a profit / when she / a hard time / started her own business（重組）",
+    acceptable:[
+      "Fiona had a hard time making a profit when she started her own business.",
+      "Fiona had a hard time making a profit when she started her own business"
+    ],
+    answerShown:"Fiona had a hard time making a profit when she started her own business."},
+
+  {type:"text", id:28, prompt:"To waste / is like / throwing / time / money away（重組）",
+    acceptable:[
+      "To waste time is like throwing money away.",
+      "To waste time is like throwing money away"
+    ],
+    answerShown:"To waste time is like throwing money away."},
+
+  {type:"text", id:29, prompt:"You may be late for school if you don’t get up right now.（提示：請以 Otherwise, … 改寫句子。）",
+    acceptable:[
+      "You need to get up right now. Otherwise, you may be late for school.",
+      "Get up right now. Otherwise, you may be late for school.",
+      "You should get up right now. Otherwise, you may be late for school."
+    ],
+    answerShown:"You need to get up right now. Otherwise, you may be late for school."},
+
+  {type:"text", id:30, prompt:"It was snowing heavily. / The search team was able to find the lost mountain climbers.（提示：請以 Although 開頭合併句子。）",
+    acceptable:[
+      "Although it was snowing heavily, the search team was able to find the lost mountain climbers.",
+      "Although it was snowing heavily, the search team could find the lost mountain climbers.",
+      "Although it was snowing heavily, the search team was able to find the lost mountain climbers"
+    ],
+    answerShown:"Although it was snowing heavily, the search team was able to find the lost mountain climbers."}
+];
+
+const total = quizData.length;
+document.getElementById("totalCount").textContent = total;
+
+/** ---------------------------
+ *  Render
+ *  --------------------------- */
+const quizEl = document.getElementById("quiz");
+
+function el(tag, attrs={}, children=[]){
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=>{
+    if(k==="class") node.className = v;
+    else if(k==="html") node.innerHTML = v;
+    else node.setAttribute(k, v);
+  });
+  children.forEach(c=>{
+    if(typeof c === "string") node.appendChild(document.createTextNode(c));
+    else node.appendChild(c);
+  });
+  return node;
+}
+
+function renderSection(title, subtitle, items){
+  const card = el("div", {class:"card"});
+  card.appendChild(el("div", {class:"section-title"}, [
+    document.createTextNode(title),
+    el("span", {}, [subtitle])
+  ]));
+  items.forEach(q => card.appendChild(renderQuestion(q)));
+  return card;
+}
+
+function renderQuestion(q){
+  const box = el("div", {class:"q", "data-qid": q.id});
+  const head = el("div", {class:"qhead"});
+  head.appendChild(el("div", {class:"qid"}, [`Q${String(q.id).padStart(2,'0')}`]));
+  head.appendChild(el("div", {class:"qtext"}, [q.type==="fill" ? "" : q.text || q.prompt || "" ]));
+  box.appendChild(head);
+
+  // Content by type
+  if(q.type === "mc"){
+    const opts = el("div", {class:"options"});
+    for(const key of ["A","B","C","D"]){
+      const id = `q${q.id}_${key}`;
+      const input = el("input", {type:"radio", name:`q${q.id}`, id, value:key});
+      input.addEventListener("change", updateProgress);
+      const label = el("label", {class:"opt", for:id}, [
+        input,
+        el("div", {html:`<b>(${key})</b> ${escapeHtml(q.options[key])}`})
+      ]);
+      opts.appendChild(label);
+    }
+    box.appendChild(opts);
+    box.appendChild(el("div", {class:"answer", "data-answer": q.id, html:`正確答案：<b>(${q.correct})</b> ${escapeHtml(q.options[q.correct])}`}));
+  }
+
+  if(q.type === "fill"){
+    const cn = el("div", {class:"hint"}, [q.promptCN]);
+    box.appendChild(cn);
+
+    const fill = el("div", {class:"fill"});
+    let blankIndex = 0;
+    q.parts.forEach(part=>{
+      if(typeof part === "string"){
+        fill.appendChild(document.createTextNode(part));
+      }else if(part && part.blank){
+        const inp = el("input", {class:`blank uline ${part.size==="small"?"small":""}`, type:"text", "data-blank-index": blankIndex, placeholder:""});
+        inp.addEventListener("input", updateProgress);
+        fill.appendChild(inp);
+        blankIndex++;
+      }
+    });
+    box.appendChild(fill);
+
+    const shown = q.blanks.map((a,i)=>`第${i+1}格：<b>${escapeHtml(a)}</b>`).join("　");
+    box.appendChild(el("div", {class:"answer", "data-answer": q.id, html:`參考答案：${shown}`}));
+  }
+
+  if(q.type === "text"){
+    const ta = el("textarea", {placeholder:"請輸入完整句子作答", "data-text-qid": q.id});
+    ta.addEventListener("input", updateProgress);
+    box.appendChild(ta);
+    box.appendChild(el("div", {class:"answer", "data-answer": q.id, html:`參考答案：<b>${escapeHtml(q.answerShown)}</b>`}));
+  }
+
+  return box;
+}
+
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+const section1 = quizData.slice(0,16);
+const section2 = quizData.slice(16,20);
+const section3 = quizData.slice(20);
+
+quizEl.appendChild(renderSection("一、文法選擇", "16題", section1));
+quizEl.appendChild(renderSection("二、填充", "4題", section2));
+quizEl.appendChild(renderSection("三、句型練習", "10題", section3));
+
+/** ---------------------------
+ *  Progress + Timer
+ *  --------------------------- */
+let seconds = 0;
+setInterval(()=>{
+  seconds++;
+  document.getElementById("timer").textContent = fmtTime(seconds);
+}, 1000);
+
+function fmtTime(s){
+  const m = Math.floor(s/60);
+  const ss = s%60;
+  return String(m).padStart(2,'0') + ":" + String(ss).padStart(2,'0');
+}
+
+function updateProgress(){
+  let done = 0;
+  quizData.forEach(q=>{
+    if(q.type==="mc"){
+      const picked = document.querySelector(`input[name="q${q.id}"]:checked`);
+      if(picked) done++;
+    }else if(q.type==="fill"){
+      const qEl = document.querySelector(`[data-qid="${q.id}"]`);
+      const inputs = [...qEl.querySelectorAll("input.blank")];
+      if(inputs.every(x => x.value.trim().length>0)) done++;
+    }else if(q.type==="text"){
+      const ta = document.querySelector(`textarea[data-text-qid="${q.id}"]`);
+      if(ta && ta.value.trim().length>0) done++;
+    }
+  });
+  document.getElementById("doneCount").textContent = done;
+  document.getElementById("bar").style.width = Math.round(done/total*100) + "%";
+}
+
+/** ---------------------------
+ *  Grading helpers
+ *  --------------------------- */
+function normalize(s){
+  if(!s) return "";
+  return String(s)
+    .replaceAll("’","'")          // normalize apostrophe
+    .replaceAll("“","\"").replaceAll("”","\"")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase()
+    // remove common punctuation but keep hyphen and apostrophe
+    .replace(/[.!?;:]/g, "")
+    .replace(/,\s*/g, ",") // normalize comma spacing for matching
+    ;
+}
+
+function markQuestion(qid, isCorrect){
+  const qEl = document.querySelector(`[data-qid="${qid}"]`);
+  const badge = qEl.querySelector(".badge");
+  if(badge) badge.remove();
+
+  const b = document.createElement("span");
+  b.className = "badge " + (isCorrect ? "ok" : "bad");
+  b.textContent = isCorrect ? "✓ 正確" : "✗ 錯誤";
+  qEl.querySelector(".qid").appendChild(b);
+
+  // outline inputs/options
+  if(qEl){
+    // reset outlines
+    qEl.querySelectorAll("label.opt").forEach(l=> l.classList.remove("correct-outline","wrong-outline"));
+    qEl.querySelectorAll("input.blank, textarea").forEach(x=> x.classList.remove("correct-outline","wrong-outline"));
+
+    if(qEl.querySelectorAll("label.opt").length){
+      const picked = qEl.querySelector(`input[name="q${qid}"]:checked`);
+      qEl.querySelectorAll("label.opt").forEach(l=>{
+        const inp = l.querySelector("input[type=radio]");
+        if(!inp) return;
+        const key = inp.value;
+        const q = quizData.find(x=>x.id===qid);
+        if(key === q.correct) l.classList.add("correct-outline");
+        if(picked && key === picked.value && key !== q.correct) l.classList.add("wrong-outline");
+      });
+    }else{
+      // fill/text
+      const q = quizData.find(x=>x.id===qid);
+      if(q.type==="fill"){
+        const inputs = [...qEl.querySelectorAll("input.blank")];
+        const allRight = inputs.every((inp, i)=> normalize(inp.value) === normalize(q.blanks[i]));
+        inputs.forEach((inp,i)=>{
+          const ok = normalize(inp.value) === normalize(q.blanks[i]);
+          inp.classList.add(ok ? "correct-outline" : "wrong-outline");
+        });
+      }
+      if(q.type==="text"){
+        const ta = qEl.querySelector("textarea");
+        ta.classList.add(isCorrect ? "correct-outline" : "wrong-outline");
+      }
+    }
+  }
+}
+
+function grade(){
+  let score = 0;
+
+  quizData.forEach(q=>{
+    let ok = false;
+
+    if(q.type==="mc"){
+      const picked = document.querySelector(`input[name="q${q.id}"]:checked`);
+      ok = picked && picked.value === q.correct;
+    }
+
+    if(q.type==="fill"){
+      const qEl = document.querySelector(`[data-qid="${q.id}"]`);
+      const inputs = [...qEl.querySelectorAll("input.blank")];
+      ok = inputs.length === q.blanks.length &&
+           inputs.every((inp, idx)=> normalize(inp.value) === normalize(q.blanks[idx]));
+    }
+
+    if(q.type==="text"){
+      const ta = document.querySelector(`textarea[data-text-qid="${q.id}"]`);
+      const ans = normalize(ta.value);
+      ok = q.acceptable.map(normalize).includes(ans);
+    }
+
+    if(ok) score++;
+    markQuestion(q.id, ok);
+  });
+
+  return score;
+}
+
+/** ---------------------------
+ *  CSV export
+ *  --------------------------- */
+function toCSV(){
+  const cls = document.getElementById("className").value.trim();
+  const name = document.getElementById("studentName").value.trim();
+  const seat = document.getElementById("seatNo").value.trim();
+
+  const rows = [];
+  rows.push(["Class","Name","SeatNo","QID","Answer"]);
+  quizData.forEach(q=>{
+    let ans = "";
+    if(q.type==="mc"){
+      const picked = document.querySelector(`input[name="q${q.id}"]:checked`);
+      ans = picked ? picked.value : "";
+    }else if(q.type==="fill"){
+      const qEl = document.querySelector(`[data-qid="${q.id}"]`);
+      const inputs = [...qEl.querySelectorAll("input.blank")];
+      ans = inputs.map(i=>i.value.trim()).join(" | ");
+    }else if(q.type==="text"){
+      const ta = document.querySelector(`textarea[data-text-qid="${q.id}"]`);
+      ans = (ta ? ta.value.trim() : "");
+    }
+    rows.push([cls,name,seat,`Q${String(q.id).padStart(2,'0')}`,ans]);
+  });
+
+  return rows.map(r=> r.map(cell=>{
+    const s = String(cell ?? "");
+    if(s.includes(",") || s.includes('"') || s.includes("\n")){
+      return '"' + s.replaceAll('"','""') + '"';
+    }
+    return s;
+  }).join(",")).join("\n");
+}
+
+function downloadCSV(){
+  const csv = toCSV();
+  const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const name = (document.getElementById("studentName").value.trim() || "student");
+  a.href = url;
+  a.download = `B1L5-L6_quiz_${name}_${Date.now()}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/** ---------------------------
+ *  Events
+ *  --------------------------- */
+let graded = false;
+
+document.getElementById("submitBtn").addEventListener("click", ()=>{
+  const score = grade();
+  graded = true;
+
+  const box = document.getElementById("resultBox");
+  box.style.display = "block";
+  const pct = Math.round(score/total*100);
+
+  const cls = escapeHtml(document.getElementById("className").value.trim());
+  const name = escapeHtml(document.getElementById("studentName").value.trim());
+  const seat = escapeHtml(document.getElementById("seatNo").value.trim());
+
+  box.innerHTML = `
+    <div class="section-title">成績結果 <span>自動計分</span></div>
+    <div style="line-height:1.8">
+      班級：<b>${cls || "（未填）"}</b>　姓名：<b>${name || "（未填）"}</b>　座號：<b>${seat || "（未填）"}</b><br/>
+      得分：<b style="color:var(--ok)">${score}</b> / ${total}（${pct}%）　｜　用時：<b>${document.getElementById("timer").textContent}</b><br/>
+      <span style="color:var(--muted); font-size:12px;">提示：可按「顯示/隱藏正確答案」來查看標準答案，或按「下載作答CSV」留存。</span>
+    </div>
+  `;
+
+  document.getElementById("status").textContent = "已批改";
+  document.getElementById("toggleAnswersBtn").disabled = false;
+  document.getElementById("downloadBtn").disabled = false;
+  window.scrollTo({top: document.body.scrollHeight, behavior:"smooth"});
+});
+
+document.getElementById("toggleAnswersBtn").addEventListener("click", ()=>{
+  if(!graded) return;
+  document.body.classList.toggle("show-answers");
+});
+
+document.getElementById("downloadBtn").addEventListener("click", ()=>{
+  if(!graded) return;
+  downloadCSV();
+});
+
+// initial progress
+updateProgress();
+</script>
+</body>
+</html>
